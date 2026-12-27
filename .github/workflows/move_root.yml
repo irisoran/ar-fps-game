@@ -1,7 +1,9 @@
 name: Move to root
-on: workflow_dispatch
+on:
+  workflow_dispatch:
 permissions:
   contents: write
+  workflows: write
 jobs:
   move:
     runs-on: ubuntu-latest
