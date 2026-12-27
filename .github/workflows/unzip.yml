@@ -1,19 +1,11 @@
-name: Unzip AR FPS Project
-on:
-workflow_dispatch:
+name: Unzip
+on: workflow_dispatch
 permissions:
-contents: write
+  contents: write
 jobs:
-unzip:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
-- run: |
-unzip -o ar-fps-game.zip -d temp_extract
-if [ -d temp_extract/ar-fps-game ]; then cp -rn temp_extract/ar-fps-game/. .; else cp -rn temp_extract/. .; fi
-rm -rf temp_extract ar-fps-game.zip
-git config user.name "github-actions[bot]"
-git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add -A
-git commit -m "Extract AR FPS project" || true
-git push
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o ar-fps-game.zip -d out && cp -rn out/* . 2>/dev/null || true && rm -rf out ar-fps-game.zip && git config user.name bot && git config user.email bot@noreply.github.com && git add -A && (git commit -m unzip || true) && git push
+```eof
