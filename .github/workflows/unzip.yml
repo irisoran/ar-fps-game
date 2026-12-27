@@ -8,4 +8,3 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o ar-fps-game.zip -d out && cp -rn out/* . 2>/dev/null || true && rm -rf out ar-fps-game.zip && git config user.name bot && git config user.email bot@noreply.github.com && git add -A && (git commit -m unzip || true) && git push
-```eof
