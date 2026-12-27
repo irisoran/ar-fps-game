@@ -1,0 +1,10 @@
+name: Move to root
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp -rn ar-fps-game/ar-fps-game/. . && rm -rf ar-fps-game/ar-fps-game && git config user.name bot && git config user.email bot@noreply.github.com && git add -A && (git commit -m move || true) && git push
