@@ -9,7 +9,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          rm -rf .github/workflows/build.yml
           if [ -d "ar-fps-game/ar-fps-game" ]; then
             cp -r --update=none ar-fps-game/ar-fps-game/. .
             rm -rf ar-fps-game/ar-fps-game
@@ -17,6 +16,7 @@ jobs:
             cp -r --update=none ar-fps-game/. .
             rm -rf ar-fps-game
           fi
+          rm -rf .github/workflows/build.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
