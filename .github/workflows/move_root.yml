@@ -7,4 +7,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cp -rn ar-fps-game/ar-fps-game/. . && rm -rf ar-fps-game/ar-fps-game && git config user.name bot && git config user.email bot@noreply.github.com && git add -A && (git commit -m move || true) && git push
+      - run: |
+          if [ -d "ar-fps-game/ar-fps-game" ]; then
+            cp -r --update=none ar-fps-game/ar-fps-game/. .
+            rm -rf ar-fps-game/ar-fps-game
+          elif [ -d "ar-fps-game/Assets" ]; then
+            cp -r --update=none ar-fps-game/. .
+            rm -rf ar-fps-game
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Move project to root" || true
+          git push
