@@ -3,13 +3,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  workflows: write
 jobs:
   move:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: |
+          rm -rf .github/workflows/build.yml
           if [ -d "ar-fps-game/ar-fps-game" ]; then
             cp -r --update=none ar-fps-game/ar-fps-game/. .
             rm -rf ar-fps-game/ar-fps-game
