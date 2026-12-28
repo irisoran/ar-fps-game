@@ -1,0 +1,12 @@
+name: Request Unity License
+on: [workflow_dispatch]
+permissions: { contents: write }
+jobs:
+  license:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: game-ci/request-activator@v1
+        with: { unityVersion: auto }
+      - uses: actions/upload-artifact@v4
+        with: { name: unity-license, path: "*.alf" }
+        
